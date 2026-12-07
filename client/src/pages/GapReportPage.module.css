@@ -1,0 +1,71 @@
+.page { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+.body { flex: 1; overflow: auto; }
+
+.controls { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 180px; }
+.label { font-size: 11px; color: var(--text-muted); }
+.hint { font-size: 11px; color: var(--text-muted); }
+.vs { color: var(--text-muted); font-size: 12px; padding-bottom: 8px; }
+.warn { color: var(--amber); font-size: 12px; }
+
+.select, .input, .textarea {
+  background: var(--bg-raised);
+  border: 1px solid var(--border-md);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  padding: 6px 10px;
+  font-size: 13px;
+  outline: none;
+  font-family: inherit;
+}
+.textarea { font-family: var(--font-mono); font-size: 12px; resize: vertical; }
+.select:focus, .input:focus, .textarea:focus { border-color: var(--accent); }
+
+.linkBtn { align-self: flex-start; background: none; border: none; color: var(--text-secondary); font-size: 12px; cursor: pointer; padding: 0; }
+.linkBtn:hover { color: var(--text-primary); }
+.checks { display: grid; grid-template-columns: repeat(2, minmax(160px, 1fr)); gap: 4px 12px; }
+.check { font-size: 12px; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px; }
+
+.errorLine { color: var(--red); background: var(--red-bg); border-radius: var(--radius); padding: 6px 10px; font-size: 12px; }
+.note { color: var(--text-muted); font-size: 12px; padding: 4px 0; }
+
+.progress { margin: 12px 16px; border-collapse: collapse; font-size: 12px; min-width: 520px; }
+.progress th, .progress td { text-align: left; padding: 4px 12px 4px 0; border-bottom: 1px solid var(--border); }
+.progress th { color: var(--text-muted); font-weight: 500; }
+.good { color: var(--green); }
+.bad { color: var(--red); }
+.muted { color: var(--text-muted); }
+
+.results { padding: 12px 16px 32px; }
+.totals { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.section { margin-bottom: 18px; }
+.sectionTitle { font-size: 14px; font-weight: 600; margin: 8px 0; color: var(--text-primary); }
+
+.set { border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 6px; background: var(--bg-surface); }
+.setHead { width: 100%; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; background: none; border: none; color: var(--text-primary); cursor: pointer; text-align: left; font-size: 13px; }
+.setHead:hover { background: var(--bg-hover); }
+.caret { color: var(--text-muted); width: 12px; }
+.setTitle { font-weight: 500; margin-right: 4px; }
+.setBody { padding: 4px 10px 10px; overflow-x: auto; }
+
+.badgeRed, .badgeAmber, .badgeBlue, .badgeGreen, .badgeNeutral { font-size: 11px; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
+.badgeRed { color: var(--red); background: var(--red-bg); }
+.badgeAmber { color: var(--amber); background: var(--amber-bg); }
+.badgeBlue { color: var(--blue); background: var(--blue-bg); }
+.badgeGreen { color: var(--green); background: var(--green-bg); }
+.badgeNeutral { color: var(--text-secondary); background: var(--bg-raised); }
+
+.table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.table th { text-align: left; color: var(--text-muted); font-weight: 500; padding: 4px 8px; border-bottom: 1px solid var(--border); }
+.table td { padding: 4px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.groupRow td { color: var(--text-secondary); font-weight: 600; padding-top: 10px; }
+.keyCell { font-family: var(--font-mono); color: var(--text-code); white-space: nowrap; }
+.detailCell { color: var(--text-secondary); }
+.fieldName { color: var(--text-primary); font-weight: 500; }
+.leftVal { color: var(--red); }
+.rightVal { color: var(--green); }
+.trRed td:first-child { border-left: 2px solid var(--red); }
+.trAmber td:first-child { border-left: 2px solid var(--amber); }
+.trBlue td:first-child { border-left: 2px solid var(--blue); }
+.trMuted td { color: var(--text-muted); }

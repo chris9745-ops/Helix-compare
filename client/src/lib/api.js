@@ -146,3 +146,27 @@ export const getWorkflowCompareObject = (jobId, kind, name) =>
 // of the default set.
 export const runDiagnostic = (forms) =>
   api.get('/helix/diagnostic', { params: forms ? { forms } : {} }).then(r => r.data);
+
+// ── Environment gap report (one customer, source vs target) ──────────────────
+export const getGapSections = () => api.get('/gap/sections').then(r => r.data.sections);
+export const collectGapSection = ({ connId, section, profile }) =>
+  api.post('/gap/collect', { connId, section, profile }).then(r => r.data);
+export const compareGap = ({ left, right, profile }) =>
+  api.post('/gap/compare', { left, right, profile }).then(r => r.data);
+
+/** Download a gap report as Markdown or CSV (the server renders it from the report JSON). */
+export async function downloadGapReport(report, format) {
+  const r = await api.post('/gap/report', { report, format }, { responseType: 'blob' });
+  const cd = r.headers['content-disposition'] || '';
+  const name = (/filename="([^"]+)"/.exec(cd) || [])[1] || `gap-report.${format}`;
+  saveBlob(r.data, name);
+}
+
+/** Save something the browser already holds (a Blob) as a file. */
+export function saveBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}

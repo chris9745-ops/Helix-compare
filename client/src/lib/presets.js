@@ -11,3 +11,16 @@ export const DATA_PRESETS = [
   { label: 'Changes', formName: 'CHG:Infrastructure Change', keyField: 'Infrastructure Change ID' },
   { label: 'Problems', formName: 'PBM:Problem Investigation', keyField: 'Problem Investigation ID' },
 ];
+
+// Gap report profiles. A starting point per customer; every field can be edited on the page,
+// and the last profile used is remembered in this browser.
+export const GAP_PRESETS = [
+  {
+    label: 'The Rockefeller University',
+    company: 'The Rockefeller University',
+    nameTokens: 'RF, Rock, CGB',
+    customFormPrefixes: 'NN:CGB',
+    bundlePrefixes: 'com.rock.',
+    leaveOut: 'Test IT\n\\bUAT\\b\nPOC\nBackfill\nOneTime\nPITDemo\n^NN:EU'
+  }
+];
