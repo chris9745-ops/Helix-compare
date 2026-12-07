@@ -173,6 +173,14 @@ async function getFormFields(connection, formName) {
   return helixGet(connection, `/api/arsys/v1/fields/${encodeURIComponent(formName)}`);
 }
 
+// ── Form names ─────────────────────────────────────────────────────────────
+// GET /form?fields=name returns every form name on the server as a JSON array.
+// Not every build answers it, so callers treat a failure as "unknown".
+async function listFormNames(connection) {
+  const data = await helixGet(connection, '/api/arsys/v1/form', { fields: 'name' });
+  return Array.isArray(data) ? data.map(f => (typeof f === 'string' ? f : f?.name)).filter(Boolean) : [];
+}
+
 // ── Menus ──────────────────────────────────────────────────────────────────
 // Documented platform REST API resource: "menu on a form" — there is no
 // bulk-list endpoint, only lookup by known menu name.
@@ -184,6 +192,7 @@ module.exports = {
   testConnection,
   clearToken,
   queryEntries,
+  listFormNames,
   getFormFields,
   getMenu
 };

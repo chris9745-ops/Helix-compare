@@ -9,6 +9,7 @@ import WorkflowPage from './pages/WorkflowPage';
 import WorkflowComparePage from './pages/WorkflowComparePage';
 import FormLayoutPage from './pages/FormLayoutPage';
 import RecentChangesPage from './pages/RecentChangesPage';
+import GapReportPage from './pages/GapReportPage';
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="forms" element={<FormsPage />} />
           <Route path="menus" element={<MenusPage />} />
           <Route path="workflow" element={<WorkflowPage />} />
+          <Route path="gap" element={<GapReportPage />} />
           <Route path="compare" element={<ComparePage />} />
           <Route path="workflow-compare" element={<WorkflowComparePage />} />
           <Route path="layout" element={<FormLayoutPage />} />

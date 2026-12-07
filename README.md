@@ -12,6 +12,8 @@ from one codebase:
 ## What it does
 
 - **Connection manager** — save multiple Helix instances, test JWT auth, auto-refresh tokens
+- **Gap report** — everything one customer has in a source environment (e.g. Dev) that the target (e.g.
+  Prod) doesn't, or has differently, in one run. Works on the hosted site too. See [Gap report](#gap-report).
 - **Compare** — two modes:
   - **Data**: diff records on any form between two connections (e.g. `CTM:Support Group`,
     `CTM:People`, `CTM:Company`), matched by a key field. Optional Company filter accepts a
@@ -54,6 +56,41 @@ from one codebase:
 - **Diagnostics** — probe which forms are reachable via the REST API on a given instance,
   including a custom-probe box for testing your own candidate form names
 
+## Gap report
+
+One run compares a whole customer between two connections, section by section:
+
+| Section | What is compared |
+| --- | --- |
+| Foundation and configuration | Company, organizations/departments, sites, operational and product categories, assignment, approvals, incident/work order/change/task templates, contracts, notification events, incident/WO/change rules, prioritization, decision trees |
+| People | Counts by profile status, distinct people, support staff (by name) |
+| Support groups | Groups, members, functional roles, aliases, shifts, on-call |
+| SLM and business hours | Service targets that mention the company; the business entity's segments (level, availability, time zone, days, times) |
+| Custom fields on shared forms | Fields with ids 536870912–999999999 on WOI:WorkOrder, HPD:Help Desk, the interface forms, AST:BaseElement and others |
+| Workflow | Filters, active links and escalations named for the customer **or** attached to the customer's own forms: enabled, order or schedule, number of actions, a hash of the qualification, and the forms each runs on |
+| Forms, menus, guides and views | Presence of the customer's forms, menus, guides and the views on shared and custom forms |
+| Custom data and Innovation Studio | Record counts on the customer's custom forms; the bundle's record definitions |
+| Digital Workplace | Subtenant, catalog services, pages, branding, embedded apps, catalog company and people groups |
+| CMDB | CIs by class, dataset, status and deleted flag, plus extra live person CIs with the same name (a sign of repeated people loads) |
+
+A **profile** says which customer to look at on a shared server: the company, name tokens (e.g. `RF, Rock,
+CGB`), custom form prefixes (e.g. `NN:CGB`), bundle prefixes (e.g. `com.rock.`), the shared forms whose custom
+fields to check, and leave-out patterns (Test IT, UAT, POC …) whose matches are listed as expected rather than as
+gaps. Name tokens of three letters or fewer match only as whole tokens with the same case, so `RF` matches
+`NN:WOI:RF:x` but not `Perform`.
+
+Results show, per set, what is missing in the target, what differs (field by field), and what exists only in the
+target. Download as Markdown or CSV. **Save snapshots** keeps both environments' data as JSON, so a later run can be
+compared with **Compare saved snapshots…** without reading the servers again.
+
+How it reads workflow: the `AR System Metadata: filter`, `actlink`, `escalation`, `arschema`, `char_menu`,
+`arcontainer`, `vui` and `*_mapping` forms, through the ordinary REST entry API. On the HMS 26.x environments
+these answered for an administrator in November 2026 (see the next section for the earlier finding). They
+usually need an admin account; without access, those sets show a read error and the rest of the report still
+runs. Each section is collected in its own request, so requests stay short; very large customers (tens of
+thousands of people or CIs) can still exceed the hosted site's function time limit, in which case run it from the
+desktop app.
+
 ## Workflow browser (Active Links / Filters / Escalations)
 
 REST can't see workflow (see the next section), but the native AR API can — the same one Developer Studio uses,
@@ -94,6 +131,11 @@ This was tested directly against a Helix 26.x (container-based, now on 26.3) ser
 forms (`arschema`, `field`, `actlink`, `filter`, `escalation`) that some on-prem versions expose as ordinary
 records all return "Form does not exist on server", and BMC's own article says that technique doesn't apply to
 21.05+ container environments. So there is no REST route to the form list or to workflow objects there.
+
+**Update (Dec 2026):** on the NimbusNow HMS 26.x environments the same forms *did* answer over REST for an
+administrator session (filters, active links, escalations, mappings, views), and `GET /api/arsys/v1/form?fields=name`
+listed every form. Access appears to depend on the account's permissions rather than the version. The Gap report uses
+them and degrades to a per-set read error where they're refused.
 
 Similarly, **Menus** only support lookup by exact known name — there's no bulk-list
 endpoint, so unlike entries there's no way to enumerate "all menus" without another

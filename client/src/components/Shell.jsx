@@ -15,6 +15,7 @@ const NAV = [
   { to: '/layout', label: 'Form layout', icon: '▤', desktopOnly: true },
   { to: '/recent', label: 'Recent changes', icon: '◷', desktopOnly: true },
   { section: 'Compare' },
+  { to: '/gap', label: 'Gap report', icon: '⊟' },
   { to: '/compare', label: 'Data compare', icon: '⇄' },
   { to: '/workflow-compare', label: 'Workflow compare', icon: '⇆', desktopOnly: true },
   { section: 'Config' },

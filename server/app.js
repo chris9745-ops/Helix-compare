@@ -22,6 +22,9 @@ function createApp({ serveClient = false, verifyIdToken } = {}) {
   app.use(helmet({ contentSecurityPolicy: false }));
   app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
   app.use(morgan('dev'));
+  // Gap reports post two whole snapshots for comparison; give that route more room.
+  // (A body already parsed here is skipped by the general parser below.)
+  app.use('/api/gap', express.json({ limit: '25mb' }));
   // 2 MB: a pasted list of ~2,000+ forms is well over the 100 kB default
   app.use(express.json({ limit: '2mb' }));
 
@@ -37,6 +40,7 @@ function createApp({ serveClient = false, verifyIdToken } = {}) {
   app.use('/api/compare', require('./routes/compare'));
   app.use('/api/workflow', require('./routes/workflow'));
   app.use('/api/gateway', require('./routes/gateway'));
+  app.use('/api/gap', require('./routes/gap'));
 
   // Unknown /api paths get a JSON 404 rather than falling through to the SPA
   app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
